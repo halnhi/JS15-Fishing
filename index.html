@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮の図鑑 | Fishing Simulator</title><link rel="stylesheet" href="style.css"><script defer src="fish-data.js"></script><script defer src="ui.js"></script><script defer src="app.js"></script></head>
+<body>
+<main class="shell">
+  <header class="mast"><div class="brand"><span class="logo">≈</span><div><h1>潮の図鑑</h1></div></div><div class="stats"><div><small>発見</small><strong id="discovered">0 / 12</strong></div><div><small>釣果</small><strong id="total">0 匹</strong></div></div></header>
+  <div class="workspace">
+    <section class="catch-panel" aria-labelledby="catch-heading">
+      <div class="water" id="fish-art"></div>
+      <div class="catch-info"><div id="rarity" class="rarity">未発見</div><h2 id="catch-heading">釣りをはじめよう</h2></div>
+      <div class="numbers"><div><small>獲得数</small><strong id="fish-count">—</strong></div></div>
+      <button id="fish-button" class="fish-button" type="button"><span>釣りをする</span><span aria-hidden="true">↗</span></button>
+      <div class="actions"><button id="detail-button" type="button" class="secondary" disabled>魚の詳細 ↗</button><button id="reset-button" type="button" class="secondary">リセット</button></div>
+      <p id="notice" role="status" class="notice"></p>
+    </section>
+    <section class="album" aria-labelledby="album-heading">
+      <div class="album-head"><div><h2 id="album-heading">海の魚図鑑</h2></div><span id="progress-label" class="progress-label">0%</span></div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div id="collection" class="collection"></div>
+    </section>
+  </div>
+</main>
+<dialog class="fish-detail" id="fish-detail" aria-labelledby="detail-name">
+  <div class="detail-top"><span id="detail-rarity" class="rarity"></span><button id="close-detail" type="button" aria-label="閉じる">×</button></div>
+  <div class="detail-hero">
+    <div id="detail-art" class="detail-art"></div>
+    <div><div id="detail-attribute" class="detail-attribute"></div><h2 id="detail-name"></h2><p id="detail-scientific" class="detail-scientific"></p><p id="detail-english" class="detail-english"></p></div>
+  </div>
+  <div class="detail-size"><span>大きさ</span><strong id="detail-size"></strong></div>
+  <section class="detail-section"><h3>生態データ</h3><dl id="detail-profile" class="detail-profile"></dl></section>
+  <section class="detail-fact"><h3>豆知識</h3><p id="detail-fact"></p></section>
+  <section class="detail-section game-data"><h3>収集データ</h3><div class="game-metrics"><div><small>図鑑番号</small><strong id="detail-id"></strong></div><div><small>獲得数</small><strong id="detail-count"></strong></div><div><small>出現率（ゲーム）</small><strong id="detail-chance"></strong></div></div></section>
+  <div class="detail-links"><a id="detail-source" target="_blank" rel="noopener noreferrer">iNaturalistで写真を見る ↗</a><a id="detail-photo-source" target="_blank" rel="noopener noreferrer">別の写真を見る ↗</a></div>
+  <details class="detail-references"><summary>参考資料</summary><ul id="detail-references"></ul><p>大きさは資料に記載された種の目安です。レア度・出現率はゲーム独自の設定です。</p></details>
+</dialog>
+</body></html>
